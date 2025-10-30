@@ -1,0 +1,554 @@
+/* style.css - Tema Minimalista Profissional */
+
+/* ========================================================================= */
+/* 1. VARIÁVEIS, RESET E TIPOGRAFIA (Melhor uso de HSL)                       */
+/* ========================================================================= */
+:root {
+    /* Cores (Usando HSL para ajuste mais fácil de matiz/luminosidade) */
+    --hue-primary: 220; /* Tom de Azul para Primário (ex: #3b82f6) */
+    --hue-accent: 330;  /* Tom de Rosa/Magenta para Destaque (ex: #ec4899) */
+    
+    --clr-primary: hsl(var(--hue-primary), 80%, 55%);
+    --clr-primary-dark: hsl(var(--hue-primary), 70%, 45%);
+    --clr-accent: hsl(var(--hue-accent), 80%, 60%);
+
+    /* Cores Neutras (Escala de cinzas mais suave) */
+    --clr-background: #fff6a1;
+    --clr-surface: #ffffff; /* Fundo de componentes */
+    --clr-text: #1f2937;    /* Cinza escuro */
+    --clr-text-light: #6b7280; /* Cinza médio */
+    --clr-border: #e5e7eb;  /* Cinza claro para bordas */
+    --clr-success: #10b981; /* Verde */
+    --clr-error: #ef4444;   /* Vermelho */
+    --clr-warning: #f59e0b; /* Amarelo/Laranja */
+
+    /* Sombras e Bordas */
+    --shadow-subtle: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+    --shadow-medium: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+
+    /* Espaçamento e Borda */
+    --space-unit: 1rem;
+    --radius-default: 8px;
+    --transition-fast: 0.15s ease-out;
+    --transition-default: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Reset Básico e Box Model */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Base do Corpo */
+body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--clr-background);
+    color: var(--clr-text);
+    line-height: 1.6;
+    font-size: 16px;
+    min-height: 100vh;
+    padding-bottom: calc(4 * var(--space-unit)); /* Espaço para o footer */
+}
+
+/* Links e Títulos */
+a {
+    color: var(--clr-primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--clr-primary-dark);
+}
+
+h1, h2, h3, h4 {
+    color: var(--clr-text);
+    line-height: 1.2;
+    margin-bottom: calc(1.5 * var(--space-unit));
+    font-weight: 700;
+}
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+
+/* ========================================================================= */
+/* 2. UTILS DE LAYOUT (Container e Grid)                                     */
+/* ========================================================================= */
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 calc(1.5 * var(--space-unit));
+}
+
+.grid-cols-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(2 * var(--space-unit));
+}
+
+/* ========================================================================= */
+/* 3. NAVBAR E HEADER (Sticky, Clean)                                        */
+/* ========================================================================= */
+.navbar {
+    background-color: var(--clr-surface);
+    border-bottom: 1px solid var(--clr-border);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow-subtle);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--clr-primary-dark);
+    letter-spacing: -0.5px;
+}
+
+.navbar nav ul {
+    list-style: none;
+    display: flex;
+    gap: calc(2 * var(--space-unit));
+}
+
+.navbar nav a:not(.btn-primary) {
+    color: var(--clr-text-light);
+    font-weight: 500;
+    padding: 0.5rem 0;
+    position: relative;
+}
+
+.navbar nav a:not(.btn-primary)::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--clr-primary);
+    transition: width var(--transition-fast);
+}
+
+.navbar nav a:not(.btn-primary):hover {
+    color: var(--clr-primary);
+}
+
+.navbar nav a:not(.btn-primary):hover::after {
+    width: 100%;
+}
+
+/* ========================================================================= */
+/* 4. BOTÕES (Mais clean e com bom contraste)                                 */
+/* ========================================================================= */
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-default);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-default);
+    line-height: 1.2;
+    font-size: 1rem;
+    box-shadow: var(--shadow-subtle);
+}
+
+.btn-primary {
+    background-color: var(--clr-primary);
+    color: var(--clr-surface);
+}
+
+.btn-primary:hover {
+    background-color: var(--clr-primary-dark);
+    box-shadow: var(--shadow-medium);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: var(--clr-surface);
+    color: var(--clr-text);
+    border-color: var(--clr-border);
+}
+
+.btn-secondary:hover {
+    border-color: var(--clr-primary);
+    box-shadow: var(--shadow-subtle);
+}
+
+.btn-danger {
+    background-color: var(--clr-error);
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: hsl(0, 75%, 40%);
+}
+
+.btn-small {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+
+/* ========================================================================= */
+/* 5. FORMULÁRIOS E CAMPOS (Minimalista e Focado)                            */
+/* ========================================================================= */
+.form-container {
+    background-color: var(--clr-surface);
+    padding: calc(3 * var(--space-unit));
+    border-radius: var(--radius-default);
+    box-shadow: var(--shadow-medium);
+    max-width: 450px;
+    margin: calc(4 * var(--space-unit)) auto;
+    border: 1px solid var(--clr-border);
+}
+
+.form-group {
+    margin-bottom: calc(1.5 * var(--space-unit));
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--clr-text);
+    font-size: 0.9rem;
+}
+
+.form-group input:not([type="submit"]),
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-default);
+    font-size: 1rem;
+    background-color: #f9fafb;
+    color: var(--clr-text);
+    transition: all var(--transition-fast);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--clr-primary);
+    background-color: var(--clr-surface);
+    box-shadow: 0 0 0 3px hsl(var(--hue-primary), 80%, 55%, 0.2);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-container p a {
+    font-weight: 500;
+}
+
+/* ========================================================================= */
+/* 6. MENSAGENS E ALERTAS                                                    */
+/* ========================================================================= */
+.alerta {
+    padding: 1rem 1.5rem;
+    margin-bottom: calc(1.5 * var(--space-unit));
+    border-radius: var(--radius-default);
+    font-weight: 500;
+    border-left: 4px solid;
+}
+
+.alerta.erro {
+    background-color: #fee2e2; /* Red 100 */
+    color: #991b1b;           /* Red 800 */
+    border-color: var(--clr-error);
+}
+
+.alerta.sucesso {
+    background-color: #d1fae5; /* Green 100 */
+    color: #065f46;           /* Green 800 */
+    border-color: var(--clr-success);
+}
+
+.alerta.aviso {
+    background-color: #fef3c7; /* Yellow 100 */
+    color: #92400e;           /* Yellow 800 */
+    border-color: var(--clr-warning);
+}
+
+/* ========================================================================= */
+/* 7. COMPONENTES (Dashboard e Lista)                                        */
+/* ========================================================================= */
+.dashboard-container {
+    max-width: 1000px;
+    margin: calc(5 * var(--space-unit)) auto;
+}
+
+.task-list {
+    display: grid;
+    gap: calc(1.5 * var(--space-unit));
+    list-style: none;
+}
+
+.task-item {
+    background-color: var(--clr-surface);
+    padding: calc(1.5 * var(--space-unit));
+    border-radius: var(--radius-default);
+    box-shadow: var(--shadow-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 5px solid var(--clr-border); /* Cor padrão da borda */
+    transition: var(--transition-default);
+}
+
+.task-item:hover {
+    box-shadow: var(--shadow-medium);
+    transform: translateY(-2px);
+}
+
+.task-info h4 {
+    margin-bottom: 0.25rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.task-info p {
+    color: var(--clr-text-light);
+    font-size: 0.95rem;
+}
+
+.task-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+/* Status e Modificadores */
+.task-item.concluida {
+    border-left-color: var(--clr-success);
+    opacity: 0.85;
+}
+
+.task-item.concluida .task-info h4 {
+    text-decoration: line-through;
+    color: var(--clr-text-light);
+}
+
+.task-item.pendente {
+    border-left-color: var(--clr-warning);
+}
+
+/* Tag de Status */
+.task-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px; /* Pill shape */
+    margin-top: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.task-item.pendente .task-tag {
+    background-color: #fffbe6; /* Yellow 50 */
+    color: var(--clr-warning);
+    border: 1px solid #fce3a2;
+}
+
+.task-item.concluida .task-tag {
+    background-color: #ecfdf5; /* Green 50 */
+    color: var(--clr-success);
+    border: 1px solid #a7f3d0;
+}
+
+/* ========================================================================= */
+/* 8. FOOTER (Simples e discreto)                                            */
+/* ========================================================================= */
+.footer {
+    text-align: center;
+    padding: calc(2 * var(--space-unit)) 0;
+    margin-top: calc(4 * var(--space-unit));
+    border-top: 1px solid var(--clr-border);
+    color: var(--clr-text-light);
+    font-size: 0.85rem;
+    background-color: var(--clr-surface);
+}
+
+/* ========================================================================= */
+/* 9. RESPONSIVIDADE (Ajustes de Layout)                                     */
+/* ========================================================================= */
+@media (max-width: 768px) {
+    body {
+        font-size: 15px;
+    }
+
+    .navbar .container {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .navbar nav ul {
+        gap: 1rem;
+    }
+    
+    .grid-cols-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .task-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+        padding: 1.25rem;
+    }
+
+    .task-info h4 {
+        font-size: 1.1rem;
+    }
+    
+    .task-actions {
+        flex-direction: row;
+        justify-content: flex-end;
+        width: 100%;
+    }
+    
+    .task-actions .btn-small {
+        flex-grow: 1;
+    }
+    /* ========================================================================= */
+/* 4. BOTÕES (Mais clean e com bom contraste)                                 */
+/* ========================================================================= */
+/* Estilo Base para todos os botões (Ação Principal e Secundária) */
+.btn-primary,
+.btn-secondary,
+.btn-danger,
+.btn-action {
+    /* Propriedades base de um botão moderno */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem; /* Espaçamento confortável */
+    border: 1px solid transparent; /* Borda sutil ou transparente */
+    border-radius: var(--radius-default); /* Arredondamento moderno (8px) */
+    font-weight: 600; /* Seminegrito */
+    cursor: pointer;
+    transition: var(--transition-default); /* Transição suave e elegante */
+    line-height: 1.2;
+    font-size: 1rem;
+    box-shadow: var(--shadow-subtle);
+    user-select: none; /* Previne seleção de texto */
+    text-decoration: none; /* Para botões usados como links */
+}
+
+/* --- BOTÃO PRIMÁRIO (Destaque Principal) --- */
+.btn-primary,
+.form-group button,
+.form-group input[type="submit"] {
+    background-color: var(--clr-primary);
+    color: var(--clr-surface); /* Texto branco no fundo colorido */
+    border-color: var(--clr-primary);
+}
+
+.btn-primary:hover,
+.form-group button:hover,
+.form-group input[type="submit"]:hover {
+    background-color: var(--clr-primary-dark);
+    box-shadow: var(--shadow-medium);
+    transform: translateY(-2px); /* Efeito de elevação sutil */
+}
+
+.btn-primary:active,
+.form-group button:active,
+.form-group input[type="submit"]:active {
+    transform: translateY(0); /* Retorno rápido ao clique */
+    box-shadow: var(--shadow-subtle);
+}
+
+/* --- BOTÃO SECUNDÁRIO (Ação Menos Prioritária) --- */
+.btn-secondary {
+    background-color: var(--clr-surface);
+    color: var(--clr-text-light);
+    border-color: var(--clr-border);
+}
+
+.btn-secondary:hover {
+    border-color: var(--clr-primary);
+    color: var(--clr-primary);
+    box-shadow: var(--shadow-subtle);
+    transform: translateY(-1px);
+}
+
+/* --- BOTÃO DE AÇÃO (Usado na lista de tarefas) --- */
+/* Mantendo as cores específicas para Concluir, Editar, Excluir */
+
+.btn-action {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+    box-shadow: none; /* Sombra menor para ações na lista */
+}
+
+.btn-action:hover {
+    box-shadow: var(--shadow-subtle);
+    transform: translateY(-1px);
+}
+
+/* Ações de Estado */
+.btn-concluir {
+    background-color: var(--clr-success);
+    color: white;
+}
+
+.btn-pendente {
+    background-color: var(--clr-warning);
+    color: white;
+}
+
+.btn-editar {
+    background-color: var(--clr-primary);
+    color: white;
+}
+
+.btn-excluir,
+.btn-danger {
+    background-color: var(--clr-error);
+    color: white;
+}
+
+/* --- BOTÃO CANCELAR (Geralmente um link discreto) --- */
+.btn-cancelar {
+    /* Revertendo para um link com aparência de botão secundário, mas mais leve */
+    display: block;
+    text-align: center;
+    color: var(--clr-text-light);
+    background: none;
+    padding: 0.75rem 1.5rem;
+    margin-top: 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-default);
+    font-weight: 500;
+    transition: var(--transition-default);
+}
+
+.btn-cancelar:hover {
+    color: var(--clr-primary);
+    border-color: var(--clr-border);
+    transform: translateY(-1px);
+}
+
+/* Removendo estilos antigos para evitar conflito */
+.form-group button {
+    /* Garante que o botão do formulário use o estilo primário */
+    border: none;
+    box-shadow: var(--shadow-subtle);
+}
+}
